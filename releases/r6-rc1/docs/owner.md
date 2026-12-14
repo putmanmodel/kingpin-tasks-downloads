@@ -160,20 +160,18 @@ supply new linguistic content. Cosmetic whitespace changes and deletion-only
 updates also produce this code. Null/empty descriptions mean absent material.
 The CLI retains exit code 5 and the same `error`; MCP retains `isError: true`,
 `execution_outcome: "refused"` and `reason_code: "CDE_INPUT_UNSUPPORTED"`.
-Both add static `next_step` guidance without echoing rejected input or private
-exception details. This refusal occurs before Python evaluation, evidence
-admission, native consumption or task effects.
+Both provide `next_step` guidance without repeating the rejected input or
+private error details. This refusal leaves the task unchanged.
 
 Ask the user for a supported formulation only if it faithfully preserves the
 intended task. Do not silently translate, strip words or pressure, put unsupported
 prose in another field, replace the task with a benign example, or cycle through
-keys/text to get a pass. If the task cannot be expressed faithfully, stop and
-report the language limitation; broader vocabulary needs separate qualification.
-Supported syntax still undergoes the unchanged evaluator and authorization
-checks and may be refused. Preserve the original request/key for lost replies;
-unknown/pending outcomes require owner inspection and existing recovery, never
-an automatic new-key retry. Historical material under a new key still triggers
-`CDE_OBSERVATION_REPEATED`; this guidance does not bypass replay protection.
+keys or wording to force acceptance. If the task cannot be expressed
+faithfully, explain the wording limits. Requests using supported wording may
+still be refused by permission and other checks. If a reply is lost, keep
+the original request and key. Use the recovery steps below for unknown or
+pending outcomes before retrying. Repeating an earlier request with a new key
+can return `CDE_OBSERVATION_REPEATED`.
 
 ## Inspect and recover
 

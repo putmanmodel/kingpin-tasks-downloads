@@ -1,25 +1,27 @@
 # Kingpin Tasks — Initial Public Release
 
-**Apple Silicon macOS · VS Code Copilot** · Artifact `R6 RC1`
+**Apple Silicon macOS · VS Code Copilot** · Download version `R6 RC1`
 
-Stephen A Putman Jr publishes Kingpin Tasks as PUTMAN Logic. Kingpin connects
-over local stdio to an on-device VS Code Copilot session. It creates, reads,
-updates and lists tasks stored on your Mac, subject to the grants you control.
+Stephen A Putman Jr publishes Kingpin Tasks as PUTMAN Logic. Kingpin works
+with GitHub Copilot in a local VS Code session. You control whether Copilot
+can create, read, update and list tasks stored on your Mac.
 
-## Qualified configuration
+## System requirements
 
-R6 RC1 qualification covers the Apple M1 Mac mini
-`Macmini9,1` on macOS 26.6.2 (`25G83`) with Gatekeeper enabled, Safari 26.6.2
-(`21624.5.1.11.3`), VS Code 1.148.0 (Universal) and GitHub Copilot Chat 0.76.0
-in a signed-in, on-device **Copilot** session using **Copilot Global**.
+This release supports the Apple M1 Mac mini (`Macmini9,1`) running
+macOS 26.6.2 (`25G83`) with Gatekeeper enabled. Use Safari 26.6.2
+(`21624.5.1.11.3`) for the download and VS Code 1.148.0 (Universal) with
+GitHub Copilot Chat 0.76.0. Sign in to GitHub Copilot and use a local
+**Copilot** session with **Copilot Global**.
 The release requires [Python 3.14.11 from python.org](docs/owner.md#verify-python-before-setup)
 and includes Node 24.14.1. Setup fetches five hash-pinned wheels over HTTPS.
 When upgrading from R5 RC1, use fresh app and state directories for R6.
 
-Other Apple Silicon configurations are unqualified. Windows production
-activation remains **NO-GO**. Intel Macs, Linux, remote and cloud MCP sessions,
-task completion, deletion and arbitrary English input are outside this release's
-supported scope.
+Support is limited to the Mac and software versions listed above. Kingpin
+Tasks is unavailable on Windows, Intel Macs and Linux, and requires a local
+Copilot session. You can create, read, update and list tasks. Task completion
+and deletion are unavailable. Task titles and descriptions follow the
+[supported wording examples and rules](docs/owner.md#controlled-task-english).
 
 Keep `NODE_USE_ENV_PROXY` unset in Terminal and VS Code environments that
 launch Kingpin. Use the supplied Terminal launcher and the generated Copilot

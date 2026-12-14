@@ -1,11 +1,11 @@
 # Install Kingpin Tasks — Initial Public Release
 
-**Apple Silicon macOS · VS Code Copilot** · Artifact `R6 RC1`
+**Apple Silicon macOS · VS Code Copilot** · Download version `R6 RC1`
 
 ## Before you install
 
-- Match the independently qualified Mac, macOS, Safari, VS Code and Copilot
-  configuration in the [publisher release record](README.md#qualified-configuration).
+- Check the [system requirements](README.md#system-requirements) for the
+  supported Mac and versions of macOS, Safari, VS Code and Copilot.
   Use a standard macOS account. Sign in to GitHub Copilot in a local VS Code
   window and choose an on-device **Copilot** session.
 - [Verify the exact python.org Python 3.14.11 prerequisite](docs/owner.md#verify-python-before-setup).
@@ -54,7 +54,7 @@ For an account with an earlier Kingpin installation, use
 3. Open **Chat: Open Customizations → MCP Servers** in Copilot, review the
    command and approve its normal startup and intended calls. Confirm the four
    Kingpin tools in the chat tool picker. Ask Copilot to call `task_list` with
-   `limit` set to 20. A fresh deployment returns `read_outcome: "ok"` and
+   `limit` set to 20. A new installation returns `read_outcome: "ok"` and
    an empty task list. [VS Code MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
 
 Try `task_create` with a fresh `idempotency_key` and `mutation.title` set to

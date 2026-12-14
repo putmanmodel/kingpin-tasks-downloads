@@ -2,31 +2,27 @@
 
 **Apple Silicon macOS · VS Code Copilot**
 
-Published by Stephen A Putman Jr / PUTMAN Logic. Technical artifact identifier
-`R5 RC1`.
+Published by Stephen A Putman Jr / PUTMAN Logic. Download version `R5 RC1`.
 
 Kingpin Tasks installs per user from Terminal. It connects to an on-device
 Copilot session over local stdio and exposes `task_create`, `task_get`,
 `task_update` and `task_list`. Tasks and audit history are stored on the Mac.
 Writes use [controlled task English](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/2c7c41fdec314fbe9d64a33c76b09a323d80f9ea/docs/owner.md#controlled-task-english).
 
-## Qualified configuration
+## System requirements for R5 RC1
 
-Independent acceptance passed on December 13, 2026.
-
-| Component | Exact qualified configuration |
+| Component | Version or requirement |
 | --- | --- |
 | Mac | Apple Silicon Mac mini `Macmini9,1`, Apple M1, arm64 |
 | macOS | 26.6.2, build `25G83`, with Gatekeeper enabled |
 | Browser | Safari 26.6.2 (`21624.5.1.11.3`) |
-| Client | Visual Studio Code 1.148.0 (Universal), fresh local profile, built-in GitHub Copilot Chat 0.76.0, signed-in on-device Copilot harness with **Copilot Global** |
+| Client | Visual Studio Code 1.148.0 (Universal), a new local profile, and GitHub Copilot Chat 0.76.0 in a signed-in local **Copilot** session with **Copilot Global** |
 | Runtime | Bundled Node 24.14.1 and exact [python.org Python 3.14.6](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/2c7c41fdec314fbe9d64a33c76b09a323d80f9ea/docs/owner.md#verify-python-before-setup). Setup fetches five hash-pinned wheels over HTTPS. |
 
-Release qualification covers this configuration. Other Apple Silicon
-models, macOS versions, browsers, editor or extension versions, and MCP
-clients are unqualified. Intel Macs, Windows, Linux, remote and cloud MCP
-sessions, task completion, deletion and arbitrary English input are outside
-the supported scope.
+R5 RC1 support is limited to the Mac and software versions listed above.
+Intel Macs, Windows, Linux and remote or cloud Copilot sessions are
+unsupported. R5 RC1 supports creating, reading, updating and listing tasks
+using the wording rules linked above.
 
 ## Historical release verification
 

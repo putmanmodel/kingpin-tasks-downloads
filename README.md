@@ -7,13 +7,31 @@ list tasks stored on your Mac. You control which of those operations Copilot
 can perform and when its permissions expire. Tasks and operation history
 persist between sessions.
 
-Windows production activation remains **NO-GO**.
+This release runs on Apple Silicon Macs with a local GitHub Copilot session in
+VS Code. See the [system requirements](releases/r6-rc1/README.md#system-requirements)
+for the supported Mac and software versions.
 
-Start with the [live release index](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/releases/README.md) for the independently
-qualified configuration, publisher key, file hashes, verifier and official
-download. The [installation guide](INSTALL.md) covers verification, setup and
-your first Copilot task. The [public-use terms](PUBLIC-USE-TERMS.md) permit
-noncommercial use of the first-party release without individual authorization.
+## Download and set up
+
+Start at the [release index](releases/README.md) for the signed download, or
+follow the [step-by-step installation guide](INSTALL.md).
+
+### AI-assisted setup
+
+Prefer a walkthrough? Give your AI assistant the
+[installation guide](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/releases/r6-rc1/INSTALL.md)
+and copy the prompt below.
+
+```text
+Walk me through installing Kingpin Tasks on my Mac using the linked guide.
+Help me check the system requirements, verify the signed download, and
+connect Kingpin to GitHub Copilot in VS Code. Give me one step at a time
+and wait for my result. Show me each command before I run it. Stop if
+verification fails, and never ask me to share credentials or private files.
+```
+
+The [public-use terms](PUBLIC-USE-TERMS.md) permit noncommercial use of the
+first-party release without individual authorization.
 
 Stephen A Putman Jr publishes Kingpin Tasks as PUTMAN Logic. Verify the
 publisher through the [PUTMAN Logic GitHub profile](https://github.com/putmanmodel).
@@ -25,7 +43,7 @@ The publisher key is Ed25519. Its OpenSSH fingerprint is
 verifier through the release record on GitHub. Proton Drive carries the signed
 download files.
 
-### Support Development
+## Support Development
 
 Kingpin Tasks is independently developed and available free for noncommercial use.
 
