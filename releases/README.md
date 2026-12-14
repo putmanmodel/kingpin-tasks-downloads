@@ -2,7 +2,7 @@
 
 ## Current
 
-- [Kingpin Tasks — Initial Public Release](r6-rc1/README.md) · Apple Silicon macOS · VS Code Copilot · Artifact `R6 RC1`
+- [Kingpin Tasks — Initial Public Release](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/822fce2811cc8d68b4cac8c3d00c1fe01b10891c/releases/r6-rc1/README.md) · Apple Silicon macOS · VS Code Copilot · Artifact `R6 RC1`
 
 ## Earlier releases
 
