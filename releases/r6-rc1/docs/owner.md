@@ -126,6 +126,8 @@ uses non-lease application grants.
 
 ## Controlled task English
 
+### For task owners
+
 Each nonempty title and description must match independently. For example,
 `Record the meeting notes.` and `Add a summary of the discussion.` match.
 `Review the installation results.` returns `CDE_INPUT_UNSUPPORTED`.
@@ -154,24 +156,45 @@ The controlled language follows this grammar.
   words and 12 characters after whitespace comparison. Accepted text is retained
   and measured verbatim, including case and pressure punctuation.
 
-On refusal, inspect both fields against this contract. For updates, also inspect
-the current task: its nonempty fields must be supported, and the mutation must
-supply new linguistic content. Cosmetic whitespace changes and deletion-only
-updates also produce this code. Null/empty descriptions mean absent material.
-The CLI retains exit code 5 and the same `error`; MCP retains `isError: true`,
-`execution_outcome: "refused"` and `reason_code: "CDE_INPUT_UNSUPPORTED"`.
+If you see `CDE_INPUT_UNSUPPORTED`, check the title and description against
+the rules above. When editing an existing task, check the text it already
+contains as well. Its nonempty fields must match the rules, and the update
+must add new wording. Changes that only adjust whitespace or delete text
+also produce this refusal. A null or empty description counts as absent.
+
+The CLI exits with code 5 and reports the refusal in `error`. MCP reports
+`isError: true`, `execution_outcome: "refused"` and
+`reason_code: "CDE_INPUT_UNSUPPORTED"`.
 Both provide `next_step` guidance without repeating the rejected input or
 private error details. This refusal leaves the task unchanged.
 
-Ask the user for a supported formulation only if it faithfully preserves the
-intended task. Do not silently translate, strip words or pressure, put unsupported
-prose in another field, replace the task with a benign example, or cycle through
-keys or wording to force acceptance. If the task cannot be expressed
-faithfully, explain the wording limits. Requests using supported wording may
-still be refused by permission and other checks. If a reply is lost, keep
-the original request and key. Use the recovery steps below for unknown or
-pending outcomes before retrying. Repeating an earlier request with a new key
-can return `CDE_OBSERVATION_REPEATED`.
+Revise the wording only if it still expresses the task you intend. If the
+rules cannot express it faithfully, stop. Requests that match the wording
+rules still go through evaluation and permission checks.
+
+If you lose a reply or receive an unknown or pending result, keep the
+original request, its idempotency key and the operation ID if you have it.
+Follow [Inspect and recover](#inspect-and-recover) before deciding whether
+to retry. Keep the original key. Resubmitting an earlier request under a
+new key can trigger `CDE_OBSERVATION_REPEATED`.
+
+### For AI assistant integrations
+
+- Treat `CDE_INPUT_UNSUPPORTED` as a refusal. Explain the wording limit
+  and use the returned `next_step` guidance. Ask the user for revised wording
+  only if the task can still be expressed faithfully. If it cannot, explain
+  the limitation and stop.
+- Do not silently translate or rewrite the request, strip words or pressure,
+  move unsupported text into another field, or substitute an innocuous example.
+  Do not cycle through wording or idempotency keys to force acceptance.
+  A request with supported wording can still be refused by evaluation or
+  permission checks.
+- If a reply is lost or the outcome is unknown or pending, preserve the exact
+  request, its original idempotency key and the operation ID if available.
+  Pause and direct the owner to [Inspect and recover](#inspect-and-recover).
+  Do not retry automatically. Use the original key for any retry after owner
+  review. Repeating an earlier request with a new key can trigger
+  `CDE_OBSERVATION_REPEATED`.
 
 ## Inspect and recover
 

@@ -57,11 +57,14 @@ For an account with an earlier Kingpin installation, use
    `limit` set to 20. A new installation returns `read_outcome: "ok"` and
    an empty task list. [VS Code MCP configuration](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)
 
-Try `task_create` with a fresh `idempotency_key` and `mutation.title` set to
-`Record the meeting notes.` A committed write returns an ID and revision.
-Use `task_get` to read it, or `task_update` with that ID, the current
-`expected_revision`, a fresh key and a supported change such as setting
-`mutation.description` to `Add a summary of the discussion.`
+In Copilot Chat, ask Copilot to call `task_create` with a fresh
+`idempotency_key` and `mutation.title` set to `Record the meeting notes.`
+A successful write returns an ID and revision. Ask Copilot to read the task
+with `task_get`. For a separate update, ask it to call `task_update` with
+that ID, the current `expected_revision`, a fresh key and a supported change
+such as setting `mutation.description` to `Add a summary of the discussion.`
+If a reply is missing or an outcome is pending or unknown, keep the original
+request and key and [check what happened before retrying](docs/owner.md#inspect-and-recover).
 
 Setup grants read and write permissions for 30 days by default. You can
 [restrict, revoke or replace grants](docs/owner.md#owner-grants-and-leases).
@@ -70,7 +73,8 @@ stores tasks and operation history on your Mac. Copilot can send your prompts
 and Kingpin results to its selected model provider.
 [VS Code data handling](https://code.visualstudio.com/docs/agents/concepts/trust-and-safety#_where-information-goes)
 
-See the [controlled task English reference](docs/owner.md#controlled-task-english),
+See the [wording rules for task owners](docs/owner.md#for-task-owners),
+[AI assistant integration guidance](docs/owner.md#for-ai-assistant-integrations),
 [tool schemas](../../docs/mcp-tools.json), [recovery and inspection](docs/owner.md#inspect-and-recover),
 and [uninstall steps](docs/owner.md#uninstall). [Public-use terms](../../PUBLIC-USE-TERMS.md)
 · [Third-party notices](../../THIRD-PARTY-NOTICES.md)
