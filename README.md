@@ -24,3 +24,11 @@ The publisher key is Ed25519. Its OpenSSH fingerprint is
 `SHA256:y0g5UkHB7g+HXBDz/3ZfsGJ+aebhg7xoJUAVkQUsEs4`. Retrieve the key and
 verifier through the release record on GitHub. Proton Drive carries the signed
 download files.
+
+### Support Development
+
+Kingpin Tasks is independently developed and available free for noncommercial use.
+
+If you find Kingpin useful or would like to support its continued development, voluntary contributions are welcome through [Ko-fi](https://ko-fi.com/putmanlogic).
+
+Contributions are entirely optional and are not required to download or use Kingpin Tasks.
