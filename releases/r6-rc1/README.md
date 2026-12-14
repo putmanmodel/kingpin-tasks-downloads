@@ -1,0 +1,77 @@
+# Kingpin Tasks — Initial Public Release
+
+**Apple Silicon macOS · VS Code Copilot** · Artifact `R6 RC1`
+
+Stephen A Putman Jr publishes Kingpin Tasks as PUTMAN Logic. Kingpin connects
+over local stdio to an on-device VS Code Copilot session. It creates, reads,
+updates and lists tasks stored on your Mac, subject to the grants you control.
+
+## Qualified configuration
+
+R6 RC1 qualification covers the Apple M1 Mac mini
+`Macmini9,1` on macOS 26.6.2 (`25G83`) with Gatekeeper enabled, Safari 26.6.2
+(`21624.5.1.11.3`), VS Code 1.148.0 (Universal) and GitHub Copilot Chat 0.76.0
+in a signed-in, on-device **Copilot** session using **Copilot Global**.
+The release requires [Python 3.14.11 from python.org](docs/owner.md#verify-python-before-setup)
+and includes Node 24.14.1. Setup fetches five hash-pinned wheels over HTTPS.
+When upgrading from R5 RC1, use fresh app and state directories for R6.
+
+Other Apple Silicon configurations are unqualified. Windows production
+activation remains **NO-GO**. Intel Macs, Linux, remote and cloud MCP sessions,
+task completion, deletion and arbitrary English input are outside this release's
+supported scope.
+
+Keep `NODE_USE_ENV_PROXY` unset in Terminal and VS Code environments that
+launch Kingpin. Use the supplied Terminal launcher and the generated Copilot
+entry. The launcher clears this variable and `NODE_OPTIONS` before starting
+bundled Node. [Node security advisory](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
+
+## Authenticate and download
+
+Follow the [PUTMAN Logic publisher profile](https://github.com/putmanmodel)
+to the [live release index](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/releases/README.md).
+Read the [verifier](verify-install.sh) and save it and the
+[publisher public key](kingpin-publisher.pub) as raw files in your download
+folder. The detached OpenSSH Ed25519 signature authenticates the original
+checksum statement under principal `kingpin-tasks-publisher` and namespace
+`kingpin-tasks-release`.
+
+[Download Kingpin Tasks from Proton Drive](https://drive.proton.me/urls/QC1E1MQDE8#pMamJ1LWlLKq).
+Download the three files individually in Safari and keep their original names.
+The download link works without a Proton account, password or invitation.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `kingpin-tasks-r6-rc1-darwin-arm64.tar.gz` | 39,716,583 | `dddbdb293c835ae183e2b7a0fd17b6e28c12433f423876d121455466e60e4b79` |
+| `kingpin-tasks-r6-rc1-darwin-arm64.tar.gz.sha256` | 107 | `94980299d6c0effab4a16583b6cbb96b7015747b8387273d8456e2fdd451d512` |
+| `kingpin-tasks-r6-rc1-darwin-arm64.tar.gz.sha256.sig` | 318 | `7702e0a48b9c56c1002fa116329ce0a04321c7ec83828630dfe089103bef6ada` |
+| `verify-install.sh` | 3,491 | `a01ae6f2417d79f722ca8a343f40894381af58196b143a314151a7ee2425e1c3` |
+
+## Verify and install
+
+Verify the [Python prerequisite](docs/owner.md#verify-python-before-setup)
+before setup. Save the three original release files individually in Safari.
+Turn off **Open “safe” files after downloading** so that the archive remains
+compressed. Leave Gatekeeper and browser quarantine enabled. Adjust the
+folder path below if you chose a different one.
+
+```sh
+(
+  set -eu
+  cd "$HOME/Downloads/Kingpin Tasks"
+  archive=kingpin-tasks-r6-rc1-darwin-arm64.tar.gz
+  printf '%s\n' \
+    'a01ae6f2417d79f722ca8a343f40894381af58196b143a314151a7ee2425e1c3  verify-install.sh' \
+    "dddbdb293c835ae183e2b7a0fd17b6e28c12433f423876d121455466e60e4b79  $archive" \
+    "94980299d6c0effab4a16583b6cbb96b7015747b8387273d8456e2fdd451d512  $archive.sha256" \
+    "7702e0a48b9c56c1002fa116329ce0a04321c7ec83828630dfe089103bef6ada  $archive.sha256.sig" |
+    /usr/bin/shasum -a 256 -c -
+  /bin/sh ./verify-install.sh setup "$PWD" "$PWD/kingpin-publisher.pub" \
+    'SHA256:y0g5UkHB7g+HXBDz/3ZfsGJ+aebhg7xoJUAVkQUsEs4'
+)
+```
+
+Successful setup prints `readiness: "verified_on_this_machine"` and the path
+to the generated Copilot entry. [Install and connect Copilot](INSTALL.md) ·
+[Public-use terms](../../PUBLIC-USE-TERMS.md) ·
+[Third-party notices](../../THIRD-PARTY-NOTICES.md)

@@ -8,7 +8,7 @@ Published by Stephen A Putman Jr / PUTMAN Logic. Technical artifact identifier
 Kingpin Tasks installs per user from Terminal. It connects to an on-device
 Copilot session over local stdio and exposes `task_create`, `task_get`,
 `task_update` and `task_list`. Tasks and audit history are stored on the Mac.
-Writes use [controlled task English](../../docs/owner.md#controlled-task-english).
+Writes use [controlled task English](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/2c7c41fdec314fbe9d64a33c76b09a323d80f9ea/docs/owner.md#controlled-task-english).
 
 ## Qualified configuration
 
@@ -20,7 +20,7 @@ Independent acceptance passed on December 13, 2026.
 | macOS | 26.6.2, build `25G83`, with Gatekeeper enabled |
 | Browser | Safari 26.6.2 (`21624.5.1.11.3`) |
 | Client | Visual Studio Code 1.148.0 (Universal), fresh local profile, built-in GitHub Copilot Chat 0.76.0, signed-in on-device Copilot harness with **Copilot Global** |
-| Runtime | Bundled Node 24.14.1 and exact [python.org Python 3.14.6](../../docs/owner.md#verify-python-before-setup). Setup fetches five hash-pinned wheels over HTTPS. |
+| Runtime | Bundled Node 24.14.1 and exact [python.org Python 3.14.6](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/2c7c41fdec314fbe9d64a33c76b09a323d80f9ea/docs/owner.md#verify-python-before-setup). Setup fetches five hash-pinned wheels over HTTPS. |
 
 Release qualification covers this configuration. Other Apple Silicon
 models, macOS versions, browsers, editor or extension versions, and MCP
@@ -56,6 +56,6 @@ Developer ID signature. Kingpin’s release authentication uses the publisher’
 Ed25519 signature. The installation procedure verifies Apple notarization on
 the separate upstream Python installer.
 
-[Install and connect Copilot](../../INSTALL.md) ·
+[Install and connect Copilot](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/2c7c41fdec314fbe9d64a33c76b09a323d80f9ea/INSTALL.md) ·
 [Public-use terms](../../PUBLIC-USE-TERMS.md) ·
 [Third-party notices](../../THIRD-PARTY-NOTICES.md)
