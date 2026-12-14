@@ -1,0 +1,154 @@
+[
+  {
+    "name": "task_create",
+    "description": "Create a persistent Kingpin task through authenticated, measured governance. Use a stable idempotency_key for this exact request. Only committed means success.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "idempotency_key",
+        "mutation"
+      ],
+      "properties": {
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$"
+        },
+        "mutation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Nonblank controlled-task-english/1 title, e.g. \"Record the meeting notes\". Arbitrary English, including \"Review the installation results.\", is unsupported. Preserve user intent; do not substitute sample text. Passed unchanged to the evaluator."
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 65536,
+              "description": "Each nonempty description must independently match controlled-task-english/1; a supported title cannot qualify unsupported prose. Null/empty means absent. Passed unchanged. See docs/owner.md#controlled-task-english."
+            }
+          },
+          "required": [
+            "title"
+          ]
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "task_update",
+    "description": "Update a Kingpin task using its task_id and expected_revision. Supply only changed title/description fields and a stable idempotency_key. Unknown/pending requires owner inspection, never a new-key retry.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "idempotency_key",
+        "task_id",
+        "expected_revision",
+        "mutation"
+      ],
+      "properties": {
+        "idempotency_key": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,127}$"
+        },
+        "task_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "mutation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "description": "Nonblank controlled-task-english/1 title, e.g. \"Record the meeting notes\". Arbitrary English, including \"Review the installation results.\", is unsupported. Preserve user intent; do not substitute sample text. Passed unchanged to the evaluator."
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 65536,
+              "description": "Each nonempty description must independently match controlled-task-english/1; a supported title cannot qualify unsupported prose. Null/empty means absent. Passed unchanged. See docs/owner.md#controlled-task-english."
+            }
+          },
+          "minProperties": 1
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "task_get",
+    "description": "Read a task created by this authenticated principal in its bound context and collection. Requires an explicit active tasks.get grant. Missing and unauthorized task IDs both return TASK_NOT_FOUND.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "task_list",
+    "description": "List only authorized tasks created by this principal in its bound context and collection, ordered by task_id. Requires an explicit active tasks.list grant. Continue using next_after_task_id; every page checks current authority.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 20
+        },
+        "after_task_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        }
+      }
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  }
+]
