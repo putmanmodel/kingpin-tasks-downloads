@@ -1,6 +1,8 @@
-# Temporary SQLite guidance for Kingpin users
+# SQLite advisory for Kingpin users
 
-This notice applies to **Kingpin Tasks R6 RC1 and the superseded R5 RC1**, and to **`kingpin-runtime` 0.1.0-rc.1 through 0.1.0-rc.5**, including rc.4 used by the BoxLite integration. New Tasks installations from these releases are paused. Kingpin Tasks R7 RC1 and `kingpin-runtime` 0.1.0-rc.6 are pending final acceptance and publication.
+The corrected releases are [Kingpin Tasks R7 RC1](releases/r7-rc1/README.md) and [`kingpin-runtime` 0.1.0-rc.6](https://www.npmjs.com/package/kingpin-runtime/v/0.1.0-rc.6). Use the [R6-to-R7 upgrade procedure](releases/r7-rc1/UPGRADE-R6-TO-R7.md) for existing R6 state. Runtime consumers should review and update their pinned package. The BoxLite integration still requires a separate repin. Linux is paused, Windows is deferred, and BoxLite Cloud remains gated.
+
+The warnings below still apply to **Kingpin Tasks R6 RC1 and the superseded R5 RC1**, and to **`kingpin-runtime` 0.1.0-rc.1 through 0.1.0-rc.5**, including rc.4 used by the BoxLite integration. New installations from those affected releases remain paused.
 
 Local qualification confirmed that reopening the same database inside a process could release an active SQLite write lock early. This can leave concurrent writes without their intended coordination. The testing did not observe database corruption, data loss, or unauthorized changes, and we have not established whether any installations experienced those consequences.
 

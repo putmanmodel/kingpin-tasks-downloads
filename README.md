@@ -1,6 +1,6 @@
-# Kingpin Tasks — Initial Public Release
+# Kingpin Tasks
 
-> **SQLite maintenance.** New installations of the affected releases are paused. Existing users should follow the [temporary SQLite guidance](SQLITE-ADVISORY.md).
+> **SQLite maintenance.** [R7 RC1](releases/r7-rc1/README.md) is the corrected Apple Silicon macOS release. R5 and R6 users should follow the [SQLite advisory](SQLITE-ADVISORY.md).
 
 **Apple Silicon macOS · VS Code Copilot**
 
@@ -10,12 +10,12 @@ can perform and when its permissions expire. Tasks and operation history
 persist between sessions.
 
 This release runs on Apple Silicon Macs with a local GitHub Copilot session in
-VS Code. See the [system requirements](releases/r6-rc1/README.md#system-requirements)
+VS Code. See the [system requirements](releases/r7-rc1/README.md#system-requirements)
 for the supported Mac and software versions.
 
 ## Downloads
 
-Follow the [release index](releases/README.md) for maintenance status and the [temporary SQLite guidance](SQLITE-ADVISORY.md) for existing installations.
+Use the [R7 RC1 release record](releases/r7-rc1/README.md#download) to download and authenticate the signed files. Follow the [installation guide](INSTALL.md) for fresh setup or the [R6-to-R7 upgrade procedure](releases/r7-rc1/UPGRADE-R6-TO-R7.md) for an existing R6 deployment. The [release index](releases/README.md) retains the historical records.
 
 The [public-use terms](PUBLIC-USE-TERMS.md) permit noncommercial use of the
 first-party release without individual authorization.

@@ -1,10 +1,10 @@
 # Release index
 
-> **SQLite maintenance.** New installations of the affected releases are paused. Existing users should follow the [temporary SQLite guidance](../SQLITE-ADVISORY.md).
+> **SQLite maintenance.** Use [R7 RC1](r7-rc1/README.md) for new Apple Silicon macOS installations. Keep the [SQLite advisory](../SQLITE-ADVISORY.md) for affected installations.
 
-## Maintenance status
+## Current release
 
-R7 RC1 is pending final acceptance. New installations of R6 RC1 are paused.
+- [R7 RC1](r7-rc1/README.md) · Corrected release. [Install](r7-rc1/INSTALL.md) · [Upgrade from R6](r7-rc1/UPGRADE-R6-TO-R7.md)
 
 ## Historical releases
 
