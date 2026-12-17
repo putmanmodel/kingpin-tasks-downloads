@@ -1,5 +1,7 @@
 # Kingpin Tasks — Initial Public Release
 
+> **SQLite maintenance.** New installations of the affected releases are paused. Existing users should follow the [temporary SQLite guidance](../../SQLITE-ADVISORY.md).
+
 **Apple Silicon macOS · VS Code Copilot**
 
 Published by Stephen A Putman Jr / PUTMAN Logic. Download version `R5 RC1`.
@@ -32,7 +34,7 @@ Use the [publisher public key](kingpin-publisher.pub) and
 [verifier](verify-install.sh) from this record. Read the verifier as text and
 save both files by choosing **Download raw file** in GitHub.
 
-R5 RC1 is superseded. The shared download folder serves the current release.
+R5 RC1 is superseded. New affected-version installations are paused.
 Use the [live release index](../README.md) for current downloads and use
 the hashes below to authenticate a saved R5 RC1 copy.
 

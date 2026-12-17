@@ -1,12 +1,15 @@
 # Release index
 
-## Current
+> **SQLite maintenance.** New installations of the affected releases are paused. Existing users should follow the [temporary SQLite guidance](../SQLITE-ADVISORY.md).
 
-- [Kingpin Tasks — Initial Public Release](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/4525cbd49903e4d993cb2d44c89e042f96b0e9c6/releases/r6-rc1/README.md) · Apple Silicon macOS · VS Code Copilot · Download version `R6 RC1`
+## Maintenance status
 
-## Earlier releases
+R7 RC1 is pending final acceptance. New installations of R6 RC1 are paused.
 
-- [R5 RC1](r5-rc1/README.md) · Superseded. The historical record identifies and authenticates saved copies.
+## Historical releases
+
+- [R6 RC1](r6-rc1/README.md) · Affected. The historical record authenticates saved copies.
+- [R5 RC1](r5-rc1/README.md) · Affected and superseded. The historical record authenticates saved copies.
 
 ## Revoked
 

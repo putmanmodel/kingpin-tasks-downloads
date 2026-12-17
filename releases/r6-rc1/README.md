@@ -1,5 +1,7 @@
 # Kingpin Tasks — Initial Public Release
 
+> **SQLite maintenance.** New installations of the affected releases are paused. Existing users should follow the [temporary SQLite guidance](../../SQLITE-ADVISORY.md).
+
 **Apple Silicon macOS · VS Code Copilot** · Download version `R6 RC1`
 
 Stephen A Putman Jr publishes Kingpin Tasks as PUTMAN Logic. Kingpin works
@@ -28,7 +30,7 @@ launch Kingpin. Use the supplied Terminal launcher and the generated Copilot
 entry. The launcher clears this variable and `NODE_OPTIONS` before starting
 bundled Node. [Node security advisory](https://nodejs.org/en/blog/vulnerability/december-2026-security-releases)
 
-## Authenticate and download
+## Authenticate saved copies
 
 Follow the [PUTMAN Logic publisher profile](https://github.com/putmanmodel)
 to the [live release index](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/releases/README.md).
@@ -38,9 +40,7 @@ folder. The detached OpenSSH Ed25519 signature authenticates the original
 checksum statement under principal `kingpin-tasks-publisher` and namespace
 `kingpin-tasks-release`.
 
-[Download Kingpin Tasks from Proton Drive](https://drive.proton.me/urls/QC1E1MQDE8#pMamJ1LWlLKq).
-Download the three files individually in Safari and keep their original names.
-The download link works without a Proton account, password or invitation.
+The release record below authenticates previously downloaded files.
 
 | File | Bytes | SHA-256 |
 | --- | ---: | --- |
@@ -50,6 +50,8 @@ The download link works without a Proton account, password or invitation.
 | `verify-install.sh` | 3,491 | `a01ae6f2417d79f722ca8a343f40894381af58196b143a314151a7ee2425e1c3` |
 
 ## Verify and install
+
+The commands below are retained for reference. Wait for R7 before installing.
 
 Verify the [Python prerequisite](docs/owner.md#verify-python-before-setup)
 before setup. Save the three original release files individually in Safari.

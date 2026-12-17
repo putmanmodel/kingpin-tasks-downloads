@@ -1,6 +1,10 @@
 # Install Kingpin Tasks — Initial Public Release
 
+> **SQLite maintenance.** New installations of the affected releases are paused. Existing users should follow the [temporary SQLite guidance](../../SQLITE-ADVISORY.md).
+
 **Apple Silicon macOS · VS Code Copilot** · Download version `R6 RC1`
+
+The R6 setup instructions below are retained for reference. Wait for R7 before installing.
 
 ## Before you install
 

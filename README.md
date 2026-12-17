@@ -1,5 +1,7 @@
 # Kingpin Tasks — Initial Public Release
 
+> **SQLite maintenance.** New installations of the affected releases are paused. Existing users should follow the [temporary SQLite guidance](SQLITE-ADVISORY.md).
+
 **Apple Silicon macOS · VS Code Copilot**
 
 Kingpin Tasks lets on-device GitHub Copilot in VS Code create, read, update and
@@ -11,24 +13,9 @@ This release runs on Apple Silicon Macs with a local GitHub Copilot session in
 VS Code. See the [system requirements](releases/r6-rc1/README.md#system-requirements)
 for the supported Mac and software versions.
 
-## Download and set up
+## Downloads
 
-Start at the [release index](releases/README.md) for the signed download, or
-follow the [step-by-step installation guide](INSTALL.md).
-
-### AI-assisted setup
-
-Prefer a walkthrough? Give your AI assistant the
-[installation guide](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/main/releases/r6-rc1/INSTALL.md)
-and copy the prompt below.
-
-```text
-Walk me through installing Kingpin Tasks on my Mac using the linked guide.
-Help me check the system requirements, verify the signed download, and
-connect Kingpin to GitHub Copilot in VS Code. Give me one step at a time
-and wait for my result. Show me each command before I run it. Stop if
-verification fails, and never ask me to share credentials or private files.
-```
+Follow the [release index](releases/README.md) for maintenance status and the [temporary SQLite guidance](SQLITE-ADVISORY.md) for existing installations.
 
 The [public-use terms](PUBLIC-USE-TERMS.md) permit noncommercial use of the
 first-party release without individual authorization.
