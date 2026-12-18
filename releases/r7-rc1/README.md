@@ -8,7 +8,7 @@ Stephen A Putman Jr publishes Kingpin Tasks as PUTMAN Logic. R7 RC1 corrects the
 
 The qualified setup uses an Apple M1 Mac mini (`Macmini9,1`), macOS 26.6.2 (`25G83`), Gatekeeper, Safari 26.6.2 (`21624.5.1.11.3`), VS Code 1.148.0, and the existing local GitHub Copilot profile. The reference Copilot Chat version is 0.76.0. Setup uses signed [python.org Python 3.14.11](docs/owner.md#verify-python-before-setup), fetches five hash-pinned wheels over HTTPS, and includes Node 24.14.1. Use an on-device Copilot session and Copilot Global.
 
-Linux is paused, Windows is deferred, and BoxLite Cloud remains gated. Keep R5 state with its original installation and seek an assisted migration.
+For Ubuntu 24.04 LTS, see the separate [LNX-05b Linux release](https://github.com/putmanmodel/kingpin-tasks-downloads/blob/d519c271cb8012a6aa2cc099e9187bc71dafa6d5/releases/lnx-05b/README.md). Windows is deferred, and BoxLite Cloud remains gated. Keep R5 state with its original installation and seek an assisted migration.
 
 ## Download
 
